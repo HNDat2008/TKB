@@ -3,14 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thời Khóa Biểu — Tinh Gọn & Hiện Đại</title>
+    <title>Thời Khóa Biểu</title>
     
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -28,12 +25,9 @@
             }
         }
     </script>
-
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Custom scrollbar tinh gọn */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -61,18 +55,13 @@
 </head>
 <body class="bg-[#F8F9FA] dark:bg-[#0F1115] text-slate-800 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-700 dark:selection:bg-indigo-900/50 dark:selection:text-indigo-200">
 
-    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- ==================== LOADING OVERLAY ==================== -->
     <div id="global-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-white/80 dark:bg-[#0F1115]/80 backdrop-blur-sm transition-opacity duration-300">
         <div class="flex flex-col items-center gap-3">
             <div class="w-9 h-9 border-3 border-indigo-600/20 border-t-indigo-600 dark:border-indigo-400/20 dark:border-t-indigo-400 rounded-full animate-spin"></div>
             <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Đang đồng bộ dữ liệu...</p>
         </div>
     </div>
-
-    <!-- ==================== AUTHENTICATION VIEW ==================== -->
     <section id="auth-view" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6">
         <div class="w-full max-w-md bg-white dark:bg-[#161920] rounded-2xl shadow-soft border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 animate-fade-in">
             <!-- Header Logo -->
@@ -83,8 +72,6 @@
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Thời Khóa Biểu</h1>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Quản lý lịch học & làm việc đồng bộ mọi lúc mọi nơi</p>
             </div>
-
-            <!-- Tabs Đăng nhập / Đăng ký -->
             <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl mb-6">
                 <button id="tab-login" type="button" class="py-2 text-sm font-semibold rounded-lg bg-white dark:bg-[#1E222B] text-slate-900 dark:text-white shadow-sm transition-all">
                     Đăng nhập
@@ -93,14 +80,10 @@
                     Đăng ký
                 </button>
             </div>
-
-            <!-- Thông báo lỗi Auth -->
             <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-300 text-xs font-medium flex items-start gap-2">
                 <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
                 <span id="auth-error-text"></span>
             </div>
-
-            <!-- Form Email / Mật khẩu -->
             <form id="auth-form" class="space-y-4">
                 <div id="name-field-wrapper" class="hidden">
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Tên hiển thị</label>
@@ -121,8 +104,6 @@
                     <span id="auth-submit-text">Đăng nhập</span>
                 </button>
             </form>
-
-            <!-- Divider -->
             <div class="relative my-6">
                 <div class="absolute inset-0 flex items-center">
                     <div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
@@ -131,8 +112,6 @@
                     <span class="px-3 bg-white dark:bg-[#161920] text-slate-400">hoặc tiếp tục với</span>
                 </div>
             </div>
-
-            <!-- Social & Guest Login -->
             <div class="space-y-2.5">
                 <button id="btn-google-login" type="button" class="w-full py-2.5 px-4 bg-white dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 transition-all flex items-center justify-center gap-2.5">
                     <svg class="w-4 h-4" viewBox="0 0 24 24">
@@ -151,15 +130,9 @@
             </div>
         </div>
     </section>
-
-    <!-- ==================== MAIN TIMETABLE APP VIEW ==================== -->
     <div id="app-view" class="hidden min-h-screen flex flex-col">
-        
-        <!-- Top Navigation Bar -->
         <header class="sticky top-0 z-30 bg-white/85 dark:bg-[#13161C]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-                
-                <!-- Left: Brand -->
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-500/20 shrink-0">
                         <i data-lucide="calendar-days" class="w-5 h-5"></i>
@@ -169,31 +142,20 @@
                         <p id="header-date-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium"></p>
                     </div>
                 </div>
-
-                <!-- Right: Actions & User -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <!-- Toggle Chủ Nhật (Desktop) -->
                     <button id="btn-toggle-sunday" type="button" title="Bật/tắt Chủ Nhật" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
                         <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i>
                         <span id="label-toggle-sunday">Hiện CN</span>
                     </button>
-
-                    <!-- Toggle Light/Dark Mode -->
                     <button id="btn-theme-toggle" type="button" title="Chuyển chế độ Sáng/Tối" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
                         <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
                         <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                     </button>
-
-                    <!-- Nút Thêm Lịch -->
                     <button id="btn-add-schedule" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-500/20 transition-all">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Thêm lịch</span>
                     </button>
-
-                    <!-- Divider -->
                     <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-0.5 hidden sm:block"></div>
-
-                    <!-- User Info & Logout -->
                     <div class="flex items-center gap-2">
                         <div class="hidden lg:flex flex-col items-end">
                             <span id="user-display-name" class="text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[140px] truncate"></span>
@@ -209,11 +171,7 @@
                 </div>
             </div>
         </header>
-
-        <!-- Main Content Area -->
         <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 flex flex-col gap-5">
-            
-            <!-- Empty State Banner (Hiển thị khi chưa có lịch nào) -->
             <div id="empty-state-banner" class="hidden bg-white dark:bg-[#161920] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 sm:p-8 text-center animate-fade-in">
                 <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-3">
                     <i data-lucide="sparkles" class="w-6 h-6"></i>
@@ -231,53 +189,35 @@
                     </button>
                 </div>
             </div>
-
-            <!-- Mobile Day Selector (Chỉ hiện trên màn hình nhỏ < md) -->
             <div class="md:hidden flex flex-col gap-3">
                 <div id="mobile-day-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                    <!-- Render bằng JS -->
                 </div>
             </div>
-
-            <!-- DESKTOP VIEW: Weekly Grid (md trở lên) -->
             <div id="desktop-grid-container" class="hidden md:block bg-white dark:bg-[#161920] rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-soft overflow-hidden">
                 <div class="overflow-x-auto">
                     <div id="timetable-grid" class="min-w-[820px]">
-                        <!-- Render Grid bằng JS -->
                     </div>
                 </div>
             </div>
-
-            <!-- MOBILE VIEW: Daily List (< md) -->
             <div id="mobile-list-container" class="md:hidden flex flex-col gap-4">
-                <!-- Render List theo ngày bằng JS -->
             </div>
 
         </main>
     </div>
-
-    <!-- ==================== MODAL THÊM / CHỈNH SỬA LỊCH ==================== -->
     <div id="schedule-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-900/40 dark:bg-black/60 backdrop-blur-xs">
         <div class="w-full max-w-lg bg-white dark:bg-[#161920] rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden animate-fade-in">
-            <!-- Modal Header -->
             <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <h3 id="modal-title" class="text-base font-bold text-slate-900 dark:text-white">Thêm lịch mới</h3>
                 <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-
-            <!-- Modal Form -->
             <form id="schedule-form" class="p-6 space-y-4">
                 <input type="hidden" id="item-id">
-
-                <!-- Tên môn học / Công việc -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Tên môn học / Công việc <span class="text-rose-500">*</span></label>
                     <input id="item-title" type="text" required placeholder="VD: Lập trình Web, Tiếng Anh giao tiếp..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all">
                 </div>
-
-                <!-- Thứ & Phòng học -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Thứ trong tuần</label>
@@ -296,8 +236,6 @@
                         <input id="item-room" type="text" placeholder="VD: Phòng B204, Online..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all">
                     </div>
                 </div>
-
-                <!-- Giờ bắt đầu & Kết thúc -->
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Giờ bắt đầu <span class="text-rose-500">*</span></label>
@@ -308,22 +246,18 @@
                         <input id="item-end" type="time" required value="09:30" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all">
                     </div>
                 </div>
-
-                <!-- Ghi chú / Giảng viên -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Giảng viên / Ghi chú</label>
                     <input id="item-note" type="text" placeholder="VD: Thầy Nguyễn Văn A - Mang theo laptop" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all">
                 </div>
-
-                <!-- Chọn màu sắc thẻ -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">Màu sắc thẻ</label>
                     <div id="color-picker" class="flex flex-wrap items-center gap-2.5">
-                        <!-- Render bằng JS -->
+        
                     </div>
                 </div>
 
-                <!-- Modal Footer Buttons -->
+                
                 <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
                     <!-- Nút xóa (chỉ hiện khi đang chỉnh sửa) -->
                     <div id="delete-action-wrapper" class="hidden">
