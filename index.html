@@ -374,7 +374,15 @@
         // 1. CẤU HÌNH FIREBASE & BIẾN MÔI TRƯỜNG
         // ==========================================
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-timetable-app';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+       const firebaseConfig = {
+  apiKey: "AIzaSyArULIF8mgpkU9UZHo1h15XDkwlH4G62w4",
+  authDomain: "tkbieu-86bd8.firebaseapp.com",
+  projectId: "tkbieu-86bd8",
+  storageBucket: "tkbieu-86bd8.firebasestorage.app",
+  messagingSenderId: "326782993999",
+  appId: "1:326782993999:web:2b78e814446b3b4811cc3a",
+  measurementId: "G-HL87B4DYJZ"
+};
 
         let app, auth, db;
         if (firebaseConfig) {
